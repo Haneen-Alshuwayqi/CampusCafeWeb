@@ -94,13 +94,20 @@
                     <p class="muted">Choose an item from the menu to start.</p>
                 </div>
                 <table class="summary" th:unless="${draft.items.isEmpty()}">
-                    <tr th:each="item : ${draft.items}">
+                    <tr th:each="item, stat : ${draft.items}">
                         <td th:text="${item.description}">Coffee</td>
                         <td class="num" th:text="${#numbers.formatDecimal(item.price, 1, 2)}">12.00</td>
+                        <td>
+                            <form method="post" th:action="@{/order/item/remove}">
+                                <input type="hidden" name="index" th:value="${stat.index}">
+                                <button type="submit" class="btn btn-link btn-small">Remove</button>
+                            </form>
+                        </td>
                     </tr>
                     <tr class="total">
                         <td>Total</td>
                         <td class="num" th:text="${#numbers.formatDecimal(draft.total, 1, 2)} + ' SAR'">0.00 SAR</td>
+                        <td></td>
                     </tr>
                 </table>
                 <div class="button-row">

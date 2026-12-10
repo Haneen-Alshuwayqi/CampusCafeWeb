@@ -136,6 +136,17 @@ public class OrderController {
         return "redirect:/order";
     }
 
+    // Builder: remove one item from the draft.
+    @PostMapping("/order/item/remove")
+    public String removeItem(@RequestParam(name = "index") int index, HttpSession session, RedirectAttributes flash) {
+        CafeItem removed = getBuilder(session).removeItem(index);
+        if (removed != null) {
+            session.removeAttribute("pendingOrder");   // changed items invalidate the previous payment snapshot
+            flash.addFlashAttribute("notes", List.of("Removed from the order: " + removed.getDescription()));
+        }
+        return "redirect:/order";
+    }
+
     @PostMapping("/order/item/cancel")
     public String cancelItem(HttpSession session) {
         clearCurrentItem(session);
