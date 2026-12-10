@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Orders')}"></head>
+<body>
+<header th:replace="~{fragments :: header('orders')}"></header>
+
+<main class="page">
+    <div class="page-head">
+        <h1>Orders &amp; screens</h1>
+        <p class="lead">Move an order to its next status. The kitchen and customer screens update below.</p>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <section class="card">
+        <h2>Today's orders</h2>
+        <div class="empty" th:if="${orders.isEmpty()}">
+            <p>No orders yet.</p>
+            <a class="btn btn-primary" th:href="@{/order}">Create an order</a>
+        </div>
+        <div class="table-wrap" th:unless="${orders.isEmpty()}">
+            <table class="data">
+                <thead>
+                <tr><th>#</th><th>Customer</th><th>Place</th><th>Items</th><th class="num">Total</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="o : ${orders}">
+                    <td th:text="${o.number}">1</td>
+                    <td th:text="${o.customerName}">Sara</td>
+                    <td th:text="${o.place}">Takeaway</td>
+                    <td><div th:each="item : ${o.items}" th:text="${item.description}">Coffee</div></td>
+                    <td class="num" th:text="${#numbers.formatDecimal(o.total, 1, 2)}">12.00</td>
+                    <td><span class="badge" th:text="${o.status}">PLACED</span></td>
+                    <td class="action">
+                        <form method="post" th:action="@{/orders/{n}/next(n=${o.number})}" th:if="${o.nextStatus != null}">
+                            <button type="submit" class="btn btn-primary btn-small" th:text="'Next: ' + ${o.nextStatus}">Next</button>
+                        </form>
+                        <span class="muted" th:if="${o.nextStatus == null}">Done</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="columns">
+        <section class="card screen screen-kitchen">
+            <h2>Kitchen screen</h2>
+            <p class="muted">What the staff need to prepare</p>
+            <p class="empty-line" th:if="${kitchenMessages.isEmpty()}">No messages yet.</p>
+            <ul class="feed"><li th:each="m : ${kitchenMessages}" th:text="${m}">message</li></ul>
+        </section>
+        <section class="card screen screen-customer">
+            <h2>Customer screen</h2>
+            <p class="muted">What the customer sees while waiting</p>
+            <p class="empty-line" th:if="${customerMessages.isEmpty()}">No messages yet.</p>
+            <ul class="feed"><li th:each="m : ${customerMessages}" th:text="${m}">message</li></ul>
+        </section>
+    </div>
+</main>
+</body>
+</html>

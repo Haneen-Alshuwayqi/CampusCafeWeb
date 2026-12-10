@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('New order')}"></head>
+<body>
+<header th:replace="~{fragments :: header('order')}"></header>
+
+<main class="page">
+    <div class="page-head">
+        <h1>New order</h1>
+        <p class="lead">Enter the order details, add items with their extras, then confirm the order.</p>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="columns">
+        <!-- Left: menu and the item being customized (Decorator) -->
+        <section class="stack-lg">
+            <div class="card">
+                <h2>Menu</h2>
+                <ul class="menu-list">
+                    <li class="menu-item" th:each="item, stat : ${menuItems}">
+                        <div class="menu-info">
+                            <span class="menu-name" th:text="${item.description}">Coffee</span>
+                            <span class="menu-extras" th:text="'Extras: ' + ${addOnLabels[stat.index]}">Extras: extra milk +2.00</span>
+                        </div>
+                        <span class="price" th:text="${#numbers.formatDecimal(item.price, 1, 2)} + ' SAR'">12.00 SAR</span>
+                        <form method="post" th:action="@{/order/item}">
+                            <input type="hidden" name="itemChoice" th:value="${stat.count}">
+                            <button type="submit" class="btn btn-primary btn-small">Choose</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card card-highlight" th:if="${currentItem != null}">
+                <h2>Customize item</h2>
+                <p class="current-item">
+                    <span th:text="${currentItem.description}">Coffee</span>
+                    <strong class="price" th:text="${#numbers.formatDecimal(currentItem.price, 1, 2)} + ' SAR'">12.00 SAR</strong>
+                </p>
+                <div class="button-row">
+                    <form method="post" th:action="@{/order/addon}" th:each="addOn : ${currentAddOns}">
+                        <input type="hidden" name="addOn" th:value="${addOn}">
+                        <button type="submit" class="btn btn-secondary"
+                                th:text="'+ ' + ${addOn} + ' (+' + ${#numbers.formatDecimal(addOnPrices.get(addOn), 1, 2)} + ')'">+ Extra shot</button>
+                    </form>
+                </div>
+                <div class="button-row">
+                    <form method="post" th:action="@{/order/item/add}">
+                        <button type="submit" class="btn btn-primary">Add to order</button>
+                    </form>
+                    <form method="post" th:action="@{/order/item/cancel}">
+                        <button type="submit" class="btn btn-link">Cancel item</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: the order draft (Builder) -->
+        <section class="stack-lg">
+            <div class="card">
+                <h2>Order details</h2>
+                <form method="post" th:action="@{/order/details}" class="form">
+                    <label class="field">Customer name
+                        <input type="text" name="customerName" th:value="${draft.customerName}">
+                    </label>
+                    <fieldset class="field">
+                        <legend>Order type</legend>
+                        <div class="choice-row">
+                            <label class="choice">
+                                <input type="radio" name="orderType" value="DINE_IN"
+                                       th:checked="${draft.type != null and draft.type.name() == 'DINE_IN'}"> Dine-in
+                            </label>
+                            <label class="choice">
+                                <input type="radio" name="orderType" value="TAKEAWAY"
+                                       th:checked="${draft.type != null and draft.type.name() == 'TAKEAWAY'}"> Takeaway
+                            </label>
+                        </div>
+                    </fieldset>
+                    <label class="field"><span>Table number <span class="hint-inline">(dine-in only, 1-<span th:text="${maxTable}">20</span>)</span></span>
+                        <input type="number" name="tableNumber" min="1" th:max="${maxTable}"
+                               th:value="${draft.tableNumber > 0} ? ${draft.tableNumber} : ''">
+                    </label>
+                    <label class="field"><span>Note <span class="hint-inline">(optional)</span></span>
+                        <input type="text" name="note" th:value="${draft.note}">
+                    </label>
+                    <button type="submit" class="btn btn-secondary">Save details</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Your order</h2>
+                <div class="empty" th:if="${draft.items.isEmpty()}">
+                    <p>No items yet.</p>
+                    <p class="muted">Choose an item from the menu to start.</p>
+                </div>
+                <table class="summary" th:unless="${draft.items.isEmpty()}">
+                    <tr th:each="item : ${draft.items}">
+                        <td th:text="${item.description}">Coffee</td>
+                        <td class="num" th:text="${#numbers.formatDecimal(item.price, 1, 2)}">12.00</td>
+                    </tr>
+                    <tr class="total">
+                        <td>Total</td>
+                        <td class="num" th:text="${#numbers.formatDecimal(draft.total, 1, 2)} + ' SAR'">0.00 SAR</td>
+                    </tr>
+                </table>
+                <div class="button-row">
+                    <form method="post" th:action="@{/order/confirm}">
+                        <button type="submit" class="btn btn-primary">Confirm order</button>
+                    </form>
+                    <form method="post" th:action="@{/order/reset}">
+                        <button type="submit" class="btn btn-link">Start over</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

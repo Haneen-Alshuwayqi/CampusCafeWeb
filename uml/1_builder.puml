@@ -1,0 +1,47 @@
+@startuml 1_builder
+title Builder (Creational) - building an Order
+skinparam classAttributeIconSize 0
+hide empty members
+
+class OrderController <<Client>> {
+  +saveDetails(customerName, orderType, tableNumber, note, session, flash) : String
+  +addItemToOrder(session, flash) : String
+  +confirmOrder(session, flash) : String
+}
+class OrderBuilder <<Builder>> {
+  ~customerName : String
+  ~type : OrderType
+  ~tableNumber : int
+  ~note : String
+  ~items : List<CafeItem>
+  {static} +MAX_TABLE : int = 20
+  +customer(name : String) : OrderBuilder
+  +dineIn(tableNumber : int) : OrderBuilder
+  +takeaway() : OrderBuilder
+  +addItem(item : CafeItem) : OrderBuilder
+  +note(note : String) : OrderBuilder
+  +getTotal() : double
+  +build() : Order
+}
+class Order <<Product>> {
+  -number : int
+  -customerName : String
+  -type : OrderType
+  -tableNumber : int
+  -note : String
+  -items : List<CafeItem>
+  -status : OrderStatus
+  ~Order(builder : OrderBuilder)
+  +getTotal() : double
+  +getPlace() : String
+}
+enum OrderType {
+  DINE_IN
+  TAKEAWAY
+}
+
+OrderController ..> OrderBuilder : keeps in session
+OrderBuilder ..> Order : build() creates
+Order --> OrderType
+OrderBuilder --> OrderType
+@enduml

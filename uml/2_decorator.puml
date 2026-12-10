@@ -1,0 +1,63 @@
+@startuml 2_decorator
+title Decorator (Structural) - item add-ons
+skinparam classAttributeIconSize 0
+hide empty members
+
+class OrderController <<Client>> {
+  +startItem(itemChoice, session, flash) : String
+  +addAddOn(addOn, session, flash) : String
+}
+class Menu {
+  +getItems() : List<CafeItem>
+  +createItem(choice : int) : CafeItem
+  +addOnsFor(choice : int) : String[]
+  +addOnPrice(addOnName : String) : double
+  +addAddOn(item : CafeItem, addOnName : String) : CafeItem
+}
+interface CafeItem <<Component>> {
+  +getDescription() : String
+  +getPrice() : double
+}
+class Coffee <<Concrete Component>> {
+  +getDescription() : String
+  +getPrice() : double
+}
+class Tea <<Concrete Component>> {
+  +getDescription() : String
+  +getPrice() : double
+}
+class Sandwich <<Concrete Component>> {
+  +getDescription() : String
+  +getPrice() : double
+}
+abstract class AddOn <<Decorator>> {
+  #item : CafeItem
+  #AddOn(item : CafeItem)
+}
+class ExtraMilk <<Concrete Decorator>> {
+  {static} +PRICE : double
+  +getDescription() : String
+  +getPrice() : double
+}
+class ExtraShot <<Concrete Decorator>> {
+  {static} +PRICE : double
+  +getDescription() : String
+  +getPrice() : double
+}
+class Cheese <<Concrete Decorator>> {
+  {static} +PRICE : double
+  +getDescription() : String
+  +getPrice() : double
+}
+
+OrderController ..> Menu : uses
+Menu ..> CafeItem : creates and wraps
+Coffee ..|> CafeItem
+Tea ..|> CafeItem
+Sandwich ..|> CafeItem
+AddOn ..|> CafeItem
+AddOn o--> CafeItem : wraps 1
+ExtraMilk --|> AddOn
+ExtraShot --|> AddOn
+Cheese --|> AddOn
+@enduml

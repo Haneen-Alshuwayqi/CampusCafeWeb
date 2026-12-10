@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Payment')}"></head>
+<body>
+<header th:replace="~{fragments :: header('payment')}"></header>
+
+<main class="page">
+    <div class="page-head">
+        <h1>Payment</h1>
+        <p class="lead">Check the order, then choose cash or the simulated test card.</p>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="columns">
+        <section class="card">
+            <h2 th:text="'Order #' + ${order.number} + ' - ' + ${order.customerName}">Order #1</h2>
+            <p class="muted" th:text="${order.place}">Takeaway</p>
+            <table class="summary">
+                <tr th:each="item : ${order.items}">
+                    <td th:text="${item.description}">Coffee</td>
+                    <td class="num" th:text="${#numbers.formatDecimal(item.price, 1, 2)}">12.00</td>
+                </tr>
+                <tr class="total">
+                    <td>Total</td>
+                    <td class="num" th:text="${#numbers.formatDecimal(order.total, 1, 2)} + ' SAR'">0.00 SAR</td>
+                </tr>
+            </table>
+            <p class="muted" th:if="${!order.note.isBlank()}" th:text="'Note: ' + ${order.note}">Note</p>
+        </section>
+
+        <section class="card">
+            <h2>Payment method</h2>
+            <form method="post" th:action="@{/payment}" class="form">
+                <div class="option">
+                    <label class="choice choice-title">
+                        <input type="radio" name="method" value="CASH" checked> Cash
+                    </label>
+                    <label class="field">Cash given (SAR)
+                        <input type="number" name="cashGiven" min="0" step="0.5">
+                    </label>
+                </div>
+                <div class="option">
+                    <label class="choice choice-title">
+                        <input type="radio" name="method" value="CARD"> Card
+                    </label>
+                    <label class="field">Simulated test card (no card number is used)
+                        <select name="testCard">
+                            <option value="approved">Test card - approved</option>
+                            <option value="declined">Test card - declined</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Pay</button>
+            </form>
+            <form method="post" th:action="@{/payment/cancel}">
+                <button type="submit" class="btn btn-link">Back to edit the order</button>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

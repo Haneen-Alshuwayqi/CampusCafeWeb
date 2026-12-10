@@ -1,0 +1,44 @@
+@startuml 3_strategy
+title Strategy (Behavioral) - payment methods
+skinparam classAttributeIconSize 0
+hide empty members
+
+class OrderController <<Client>> {
+  +pay(method, cashGiven, testCard, session, principal, flash) : String
+}
+class Checkout <<Context>> {
+  -paymentMethod : PaymentMethod
+  +setPaymentMethod(paymentMethod : PaymentMethod)
+  +payFor(order : Order) : PaymentResult
+}
+interface PaymentMethod <<Strategy>> {
+  +getName() : String
+  +pay(amount : double) : PaymentResult
+}
+class CashPayment <<Concrete Strategy>> {
+  -cashGiven : double
+  +CashPayment(cashGiven : double)
+  +getName() : String
+  +pay(amount : double) : PaymentResult
+}
+class CardPayment <<Concrete Strategy>> {
+  -testCardApproved : boolean
+  +CardPayment(testCardApproved : boolean)
+  +getName() : String
+  +pay(amount : double) : PaymentResult
+}
+class PaymentResult {
+  -success : boolean
+  -message : String
+  +isSuccess() : boolean
+  +getMessage() : String
+}
+
+OrderController ..> Checkout : setPaymentMethod(), payFor()
+OrderController ..> CashPayment : creates the chosen strategy
+OrderController ..> CardPayment
+Checkout o--> PaymentMethod : delegates to
+CashPayment ..|> PaymentMethod
+CardPayment ..|> PaymentMethod
+PaymentMethod ..> PaymentResult : returns
+@enduml

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - Campus Cafe'">Campus Cafe</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<header th:fragment="header(page)" class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/order}">&#9749; Campus Cafe</a>
+
+        <nav class="steps" sec:authorize="isAuthenticated()" aria-label="Order steps">
+            <a th:href="@{/order}" th:classappend="${page == 'order'} ? 'active'"><span class="step-num">1</span> New order</a>
+            <a th:href="@{/payment}" th:classappend="${page == 'payment'} ? 'active'"><span class="step-num">2</span> Payment</a>
+            <a th:href="@{/orders}" th:classappend="${page == 'orders'} ? 'active'"><span class="step-num">3</span> Orders &amp; screens</a>
+        </nav>
+
+        <div class="account" sec:authorize="isAuthenticated()">
+            <a th:href="@{/history}" class="account-link" th:classappend="${page == 'history'} ? 'active'">My orders</a>
+            <span class="account-name" sec:authentication="name">user</span>
+            <form method="post" th:action="@{/logout}">
+                <button type="submit" class="btn btn-light btn-small">Log out</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<div th:fragment="messages" class="messages">
+    <div class="alert alert-success" role="status" th:each="n : ${notes}" th:text="${n}">Saved.</div>
+    <div class="alert alert-error" role="alert" th:if="${error}" th:text="${error}">Error</div>
+</div>
+
+</body>
+</html>

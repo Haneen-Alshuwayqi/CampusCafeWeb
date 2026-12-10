@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Create account')}"></head>
+<body>
+<header th:replace="~{fragments :: header('register')}"></header>
+
+<main class="auth">
+    <section class="card auth-card">
+        <h1>Create account</h1>
+        <p class="lead">Your orders will be saved under this account.</p>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <form method="post" th:action="@{/register}" class="form">
+            <label class="field">Username
+                <input type="text" name="username" th:value="${username}" autocomplete="username" required autofocus>
+                <span class="hint">3-20 characters: letters, numbers, dots or underscores</span>
+            </label>
+            <label class="field">Password
+                <input type="password" name="password" autocomplete="new-password" required>
+                <span class="hint">At least 6 characters</span>
+            </label>
+            <label class="field">Confirm password
+                <input type="password" name="confirmPassword" autocomplete="new-password" required>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+
+        <p class="switch">Already have an account? <a th:href="@{/login}">Log in</a></p>
+    </section>
+</main>
+</body>
+</html>

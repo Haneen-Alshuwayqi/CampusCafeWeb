@@ -1,0 +1,58 @@
+@startuml 4_observer
+title Observer (Behavioral) - order status updates
+skinparam classAttributeIconSize 0
+hide empty members
+
+class OrderController <<Client>> {
+  +pay(method, cashGiven, testCard, session, principal, flash) : String
+}
+class StatusController <<Client>> {
+  +nextStatus(number, flash) : String
+}
+interface StatusNotifier <<Subject>> {
+  +addListener(listener : OrderListener)
+  +removeListener(listener : OrderListener)
+  +notifyListeners()
+}
+class Order <<Concrete Subject>> {
+  -status : OrderStatus
+  -listeners : List<OrderListener>
+  +addListener(listener : OrderListener)
+  +removeListener(listener : OrderListener)
+  +notifyListeners()
+  +setStatus(newStatus : OrderStatus)
+  +getNextStatus() : OrderStatus
+}
+interface OrderListener <<Observer>> {
+  +onStatusChanged(order : Order)
+}
+class KitchenScreen <<Concrete Observer>> {
+  -messages : List<String>
+  +onStatusChanged(order : Order)
+  +getMessages() : List<String>
+}
+class CustomerScreen <<Concrete Observer>> {
+  -messages : List<String>
+  +onStatusChanged(order : Order)
+  +getMessages() : List<String>
+}
+class HistoryRecorder <<Concrete Observer>> {
+  -repository : OrderHistoryRepository
+  -username : String
+  -paymentMethod : String
+  +onStatusChanged(order : Order)
+}
+class OrderHistoryRepository {
+  +insert(order : Order, username : String, paymentMethod : String)
+  +updateStatus(orderNumber : int, status : String)
+}
+
+OrderController ..> Order : addListener() x3, setStatus(PLACED)
+StatusController ..> Order : setStatus(next), removeListener()
+Order ..|> StatusNotifier
+Order o--> OrderListener : listeners 0..*
+KitchenScreen ..|> OrderListener
+CustomerScreen ..|> OrderListener
+HistoryRecorder ..|> OrderListener
+HistoryRecorder --> OrderHistoryRepository : saves to
+@enduml
