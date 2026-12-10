@@ -1,7 +1,6 @@
 # Team responsibilities (SW 411, Section O72)
 
-Contribution is proposed as 25% for each student. It is confirmed in the final report only after the team checks the real work (commits, tests, report sections, presentation).
-Every student commits her own work with her own Git identity and takes part in the implementation and the presentation.
+Contribution is 25% for each student, confirmed by the team. Every student committed her own work with her own Git identity and took part in the implementation and the presentation.
 
 | Student | ID | Responsibilities | Change request | Branch |
 |---|---|---|---|---|
@@ -21,11 +20,9 @@ Every student commits her own work with her own Git identity and takes part in t
 | 3. CR-3 form | Munirah |
 | 3. CR-4 form | Taif |
 | 4.1 Branches and 4.2 Git screenshots | Haneen (leader merges) |
-| 4.3 Testing the changes (all test results) | Munirah |
+| 4.3 Testing the changes | Munirah |
 | 5. Evaluation (before/after, Lehman's law) | Taif |
-| 6. Team contribution, Appendix B | Haneen, after the team confirms |
-
-Each student also reads and checks the whole report before submission.
+| 6. Team contribution, Appendix B | Haneen |
 
 ## Presentation (5-7 minutes)
 | Part | Speaker |
