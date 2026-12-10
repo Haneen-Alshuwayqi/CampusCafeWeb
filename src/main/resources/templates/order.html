@@ -61,7 +61,7 @@
                 <h2>Order details</h2>
                 <form method="post" th:action="@{/order/details}" class="form">
                     <label class="field">Customer name
-                        <input type="text" name="customerName" th:value="${draft.customerName}">
+                        <input type="text" name="customerName" th:value="${draft.customerName}" th:maxlength="${maxNameLength}">
                     </label>
                     <fieldset class="field">
                         <legend>Order type</legend>
