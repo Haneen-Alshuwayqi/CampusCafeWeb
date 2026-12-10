@@ -1,0 +1,7 @@
+Baseline (tag v3.0-baseline) - produced by: python3 tools/count_metrics.py
+
+Java files (classes/interfaces/enums): 32
+LOC physical lines: 1223
+LOC non-blank lines: 1055
+LOC code lines (no blank, no comments): 973
+Methods + constructors: 126

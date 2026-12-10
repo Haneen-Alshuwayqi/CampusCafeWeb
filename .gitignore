@@ -1,0 +1,6 @@
+# Build output and the local database (created when the app runs)
+target/
+data/
+# IDE files
+nbproject/private/
+*.log

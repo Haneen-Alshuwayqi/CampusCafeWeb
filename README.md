@@ -102,3 +102,16 @@ uml/                     PlantUML source (.puml) and PNG preview for each patter
 - Payments are simulated only. No card number is asked for or stored; the card option is a test card that is either approved or declined.
 - Saving order details or adding an item clears any previously confirmed payment order. Confirm the updated draft again before paying, including when returning through the New order navigation link.
 - Getters and some helper members are left out of the UML diagrams to keep them readable.
+
+## SW 411 Maintenance Team
+
+This version is maintained for the SW 411 course project "Give an Old Project a Second Life" (Section O72).
+The original design-pattern code and its authors are listed in the **Team** section above and are not changed.
+The maintenance work is described in `docs/`.
+
+| Student Name | Student ID |
+|---|---|
+| Haneen Abdulrahman Alshuwayqi (team leader) | 445009182 |
+| Bushra Mohammad Almughirah | 445009189 |
+| Munirah Ahmed Almousa | 445009156 |
+| Taif Mohammed Alshehri | 445009713 |

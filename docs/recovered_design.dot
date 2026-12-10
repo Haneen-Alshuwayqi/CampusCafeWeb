@@ -1,0 +1,44 @@
+digraph CampusCafe {
+  graph [rankdir=LR, compound=true, nodesep=0.18, ranksep=0.45, fontname="Helvetica", bgcolor="white", pad=0.1];
+  node  [shape=box, style="filled", fillcolor="white", color="#555555", fontname="Helvetica", fontsize=14, margin="0.10,0.06"];
+  edge  [fontname="Helvetica", fontsize=12, color="#555555", arrowsize=0.8];
+
+  subgraph cluster_web { label="web  (controllers, store, security)"; labeljust=l; style="rounded,filled"; fillcolor="#EAF1FB"; color="#7FA0CC"; fontsize=15;
+    OrderController; StatusController; HistoryController; CafeStore;
+    Boot [label="CafeApplication\nAccountController\nSecurityConfig", fontsize=12];
+  }
+  subgraph cluster_order { label="order  (Builder)"; labeljust=l; style="rounded,filled"; fillcolor="#FFF4DF"; color="#D9A441"; fontsize=15;
+    OrderBuilder; Order; Enums [label="«enum»\nOrderStatus\nOrderType", fontsize=12];
+  }
+  subgraph cluster_menu { label="menu  (Decorator)"; labeljust=l; style="rounded,filled"; fillcolor="#E9F6EC"; color="#6AAE78"; fontsize=15;
+    Menu; CafeItem [label="«interface»\nCafeItem"]; AddOn [label="«abstract»\nAddOn"];
+    Items [label="Coffee\nTea\nSandwich", fontsize=12]; AddOns [label="ExtraMilk\nExtraShot\nCheese", fontsize=12];
+  }
+  subgraph cluster_pay { label="payment  (Strategy)"; labeljust=l; style="rounded,filled"; fillcolor="#F5EAF7"; color="#B07CB8"; fontsize=15;
+    Checkout; PaymentMethod [label="«interface»\nPaymentMethod"]; Pays [label="CashPayment\nCardPayment", fontsize=12]; PaymentResult;
+  }
+  subgraph cluster_notify { label="notify  (Observer)"; labeljust=l; style="rounded,filled"; fillcolor="#FCEBE7"; color="#D98A7A"; fontsize=15;
+    StatusNotifier [label="«interface»\nStatusNotifier"]; OrderListener [label="«interface»\nOrderListener"]; Screens [label="KitchenScreen\nCustomerScreen", fontsize=12];
+  }
+  subgraph cluster_hist { label="history  (H2 database)"; labeljust=l; style="rounded,filled"; fillcolor="#EEEEEE"; color="#8C8C8C"; fontsize=15;
+    HistoryRecorder; OrderHistoryRepository; OrderRecord;
+  }
+
+  edge [arrowhead=empty, style=dashed];                       // implements
+  Items -> CafeItem; AddOn -> CafeItem; Pays -> PaymentMethod; Order -> StatusNotifier;
+  Screens -> OrderListener; HistoryRecorder -> OrderListener;
+  edge [arrowhead=empty, style=solid]; AddOns -> AddOn;       // extends
+  edge [arrowhead=vee, style=solid];                          // has-a
+  Order -> CafeItem [label=" items"]; OrderBuilder -> CafeItem [label=" items"];
+  Order -> OrderListener [label=" listeners"]; Order -> Enums;
+  Checkout -> PaymentMethod; AddOn -> CafeItem [label=" wraps 1 item", constraint=false, arrowtail=diamond, dir=both];
+  CafeStore -> Menu; CafeStore -> Checkout; CafeStore -> Screens; CafeStore -> OrderHistoryRepository;
+  HistoryRecorder -> OrderHistoryRepository;
+  edge [arrowhead=vee, style=dashed];                         // uses / creates
+  OrderBuilder -> Order [label=" build()"];
+  Menu -> Items [label=" creates"]; Menu -> AddOns [label=" wraps"];
+  OrderHistoryRepository -> OrderRecord [label=" creates"]; Checkout -> PaymentResult;
+  OrderController -> CafeStore; StatusController -> CafeStore; HistoryController -> CafeStore;
+  OrderController -> OrderBuilder; OrderController -> Pays; OrderController -> HistoryRecorder;
+  StatusController -> Order;
+}
