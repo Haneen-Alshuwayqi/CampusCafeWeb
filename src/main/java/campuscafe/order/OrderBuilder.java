@@ -1,6 +1,7 @@
 package campuscafe.order;
 
 import campuscafe.menu.CafeItem;
+import campuscafe.menu.ItemList;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,11 +53,7 @@ public class OrderBuilder {
     public List<CafeItem> getItems() { return List.copyOf(items); }
 
     public double getTotal() {
-        double total = 0;
-        for (CafeItem item : items) {
-            total += item.getPrice();
-        }
-        return total;
+        return ItemList.total(items);
     }
 
     public Order build() {

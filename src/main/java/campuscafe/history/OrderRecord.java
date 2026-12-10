@@ -1,8 +1,8 @@
 package campuscafe.history;
 
+import campuscafe.menu.ItemList;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Arrays;
 import java.util.List;
 
 // A saved copy of one paid order, read back from the database for the My orders page.
@@ -38,7 +38,7 @@ public class OrderRecord {
     public String getStatus() { return status; }
 
     public List<String> getItemList() {
-        return Arrays.asList(items.split("; "));
+        return ItemList.split(items);
     }
 
     public String getPlacedAtText() {
