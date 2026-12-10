@@ -39,6 +39,14 @@ public class OrderBuilder {
         return this;
     }
 
+    // Removes the item at this position and returns it, or returns null if there is no such item.
+    public CafeItem removeItem(int index) {
+        if (index < 0 || index >= items.size()) {
+            return null;
+        }
+        return items.remove(index);
+    }
+
     public OrderBuilder note(String note) {
         this.note = note;
         return this;
