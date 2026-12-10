@@ -60,6 +60,7 @@ public class OrderController {
         model.addAttribute("addOnPrices", addOnPrices);
         model.addAttribute("draft", getBuilder(session));
         model.addAttribute("maxTable", OrderBuilder.MAX_TABLE);
+        model.addAttribute("maxNameLength", OrderBuilder.MAX_NAME_LENGTH);
 
         CafeItem currentItem = (CafeItem) session.getAttribute("currentItem");
         model.addAttribute("currentItem", currentItem);
