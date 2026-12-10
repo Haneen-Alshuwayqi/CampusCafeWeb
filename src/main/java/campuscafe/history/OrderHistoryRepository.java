@@ -1,10 +1,9 @@
 package campuscafe.history;
 
-import campuscafe.menu.CafeItem;
+import campuscafe.menu.ItemList;
 import campuscafe.order.Order;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -19,14 +18,10 @@ public class OrderHistoryRepository {
     }
 
     public void insert(Order order, String username, String paymentMethod) {
-        List<String> names = new ArrayList<>();
-        for (CafeItem item : order.getItems()) {
-            names.add(item.getDescription());
-        }
         jdbc.update("INSERT INTO order_history (order_number, username, customer_name, place, items, "
                 + "total, payment_method, status, placed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 order.getNumber(), username, order.getCustomerName(), order.getPlace(),
-                String.join("; ", names), order.getTotal(), paymentMethod,
+                ItemList.describe(order.getItems()), order.getTotal(), paymentMethod,
                 order.getStatus().name(), Timestamp.valueOf(LocalDateTime.now()));
     }
 

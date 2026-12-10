@@ -1,6 +1,6 @@
 package campuscafe.notify;
 
-import campuscafe.menu.CafeItem;
+import campuscafe.menu.ItemList;
 import campuscafe.order.Order;
 import campuscafe.order.OrderStatus;
 import java.util.ArrayList;
@@ -14,12 +14,8 @@ public class KitchenScreen implements OrderListener {
     @Override
     public void onStatusChanged(Order order) {
         if (order.getStatus() == OrderStatus.PLACED) {
-            List<String> names = new ArrayList<>();
-            for (CafeItem item : order.getItems()) {
-                names.add(item.getDescription());
-            }
             String text = "New order #" + order.getNumber() + " (" + order.getPlace() + "): "
-                    + String.join("; ", names);
+                    + ItemList.describe(order.getItems());
             if (!order.getNote().isBlank()) {
                 text += ". Note: " + order.getNote();
             }

@@ -1,6 +1,7 @@
 package campuscafe.order;
 
 import campuscafe.menu.CafeItem;
+import campuscafe.menu.ItemList;
 import campuscafe.notify.OrderListener;
 import campuscafe.notify.StatusNotifier;
 import java.util.ArrayList;
@@ -74,11 +75,7 @@ public class Order implements StatusNotifier {
     public OrderStatus getStatus() { return status; }
 
     public double getTotal() {
-        double total = 0;
-        for (CafeItem item : items) {
-            total += item.getPrice();
-        }
-        return total;
+        return ItemList.total(items);
     }
 
     public String getPlace() {
