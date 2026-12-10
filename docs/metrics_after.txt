@@ -1,0 +1,5 @@
+Java files (classes/interfaces/enums): 33
+LOC physical lines: 1270
+LOC non-blank lines: 1094
+LOC code lines (no blank, no comments): 1004
+Methods + constructors: 132
