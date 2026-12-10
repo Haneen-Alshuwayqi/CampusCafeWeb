@@ -14,7 +14,7 @@ The app runs only on your own computer (`localhost`). It is not deployed online 
 
 ## Prerequisites
 
-- JDK 17 or newer (we use JDK 20).
+- JDK 21 (LTS). The project uses Spring Boot 3.5.16, which needs JDK 17 or newer.
 - Apache NetBeans with Maven support (built in).
 - Internet connection the **first** time you run this version, so Maven can download Spring Boot, Spring Security and the H2 database driver. After that it works offline.
 - No database installation is needed: H2 is an embedded database that runs inside the app.
