@@ -16,6 +16,8 @@ public class OrderBuilder {
     final List<CafeItem> items = new ArrayList<>();
 
     public static final int MAX_TABLE = 20;
+    // The database column customer_name holds at most 100 characters.
+    public static final int MAX_NAME_LENGTH = 100;
 
     public OrderBuilder customer(String name) {
         this.customerName = name;
@@ -75,6 +77,9 @@ public class OrderBuilder {
         }
         if (!missing.isEmpty()) {
             throw new IllegalStateException("Order is missing: " + String.join(", ", missing));
+        }
+        if (customerName.trim().length() > MAX_NAME_LENGTH) {
+            throw new IllegalStateException("Customer name must be at most " + MAX_NAME_LENGTH + " characters.");
         }
         return new Order(this);
     }
